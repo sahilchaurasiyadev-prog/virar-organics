@@ -13,6 +13,7 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [categoryError, setCategoryError] = useState('');
+  const [heroImageFailed, setHeroImageFailed] = useState(false);
 
   useEffect(() => {
     api.get('/products')
@@ -43,15 +44,22 @@ export default function Home() {
           <div className="hero-note"><span className="hero-note-mark">✳</span>Real ingredients, nothing unnecessary</div>
         </div>
         <div className="hero-art" aria-hidden="true">
+          {!heroImageFailed
+            ? <img
+                className="hero-photo"
+                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Fresh_Green_Peperomia_Pellucida_Sirih_Cina_Leaves_Macro_Nature_Background.jpg/1280px-Fresh_Green_Peperomia_Pellucida_Sirih_Cina_Leaves_Macro_Nature_Background.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+                alt=""
+                onError={() => setHeroImageFailed(true)}
+              />
+            : <div className="hero-photo-fallback">
+                <svg viewBox="0 0 420 450" fill="none">
+                  <path d="M218 423c-9-112-2-209-36-331M220 356c54-78 94-128 158-174M205 290c-60-52-102-80-161-96M209 220c25-71 49-122 104-170" stroke="#e7d9a8" strokeWidth="6" strokeLinecap="round" />
+                  <path d="M180 169C100 167 68 111 68 53c64 2 113 31 119 105M210 258c-80-8-111-62-107-115 62 8 103 41 110 107M262 290c17-81 76-113 130-103-14 62-52 100-126 108M271 205c12-72 60-109 109-108-8 56-41 94-111 114M225 124c5-67 42-108 89-120 2 52-24 90-91 127" fill="#adc38a" />
+                  <path d="M128 423h174" stroke="#e7d9a8" strokeWidth="7" strokeLinecap="round" />
+                </svg>
+              </div>}
           <div className="hero-orbit orbit-one" />
           <div className="hero-orbit orbit-two" />
-          <div className="hero-plant">
-            <svg viewBox="0 0 420 450" fill="none">
-              <path d="M218 423c-9-112-2-209-36-331M220 356c54-78 94-128 158-174M205 290c-60-52-102-80-161-96M209 220c25-71 49-122 104-170" stroke="#e7d9a8" strokeWidth="6" strokeLinecap="round" />
-              <path d="M180 169C100 167 68 111 68 53c64 2 113 31 119 105M210 258c-80-8-111-62-107-115 62 8 103 41 110 107M262 290c17-81 76-113 130-103-14 62-52 100-126 108M271 205c12-72 60-109 109-108-8 56-41 94-111 114M225 124c5-67 42-108 89-120 2 52-24 90-91 127" fill="#adc38a" />
-              <path d="M128 423h174" stroke="#e7d9a8" strokeWidth="7" strokeLinecap="round" />
-            </svg>
-          </div>
           <div className="hero-orb-label"><span>01</span> Nourish<br />naturally</div>
           <div className="hero-stamp"><span>GOOD</span><strong>for</strong><span>THE SOUL</span><i>✳</i></div>
         </div>
