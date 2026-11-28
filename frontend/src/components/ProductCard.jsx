@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
+import { useToast } from '../context/ToastContext';
 import { formatPrice } from '../utils';
 
 function ProductArtwork({ product }) {
@@ -24,13 +25,18 @@ function ProductArtwork({ product }) {
 
 export default function ProductCard({ product }) {
   const { addToCart } = useCart();
+  const showToast = useToast();
   const [added, setAdded] = useState(false);
   const outOfStock = product.stock === 0;
   const stockLabel = outOfStock ? 'Out of Stock' : product.stock === 1 ? 'Only 1 left!' : 'In Stock';
 
   function handleAdd() {
-    if (!addToCart(product, 1)) return;
+    if (!addToCart(product, 1)) {
+      showToast(`Out of stock: ${product.name} has no more units available to add.`, 'error');
+      return;
+    }
     setAdded(true);
+    showToast(`Added to cart: ${product.name}`);
     window.setTimeout(() => setAdded(false), 1600);
   }
 

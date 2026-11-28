@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import api from '../api/axios';
 import { ErrorMessage } from '../components/Feedback';
+import { useToast } from '../context/ToastContext';
 import { getErrorMessage } from '../utils';
 
 const initialForm = { name: '', phone: '', email: '', product: '', customProduct: '', quantity: '', message: '' };
 
 export default function BulkEnquiry() {
+  const showToast = useToast();
   const [products, setProducts] = useState([]);
   const [form, setForm] = useState(initialForm);
   const [loadingProducts, setLoadingProducts] = useState(true);
@@ -44,6 +46,7 @@ export default function BulkEnquiry() {
       });
       setSubmitted(true);
       setForm(initialForm);
+      showToast('Bulk enquiry submitted. Our team will be in touch soon.');
     } catch (requestError) {
       setError(getErrorMessage(requestError, 'Your enquiry could not be sent. Please try again.'));
     } finally {

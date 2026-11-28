@@ -4,6 +4,7 @@ import api from '../api/axios';
 import { ErrorMessage } from '../components/Feedback';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { useToast } from '../context/ToastContext';
 import { formatPrice, getErrorMessage, isStaff } from '../utils';
 
 function loadRazorpayScript() {
@@ -42,6 +43,7 @@ function loadRazorpayScript() {
 export default function Checkout() {
   const { user, loading: authLoading } = useAuth();
   const { items, subtotal, clearCart } = useCart();
+  const showToast = useToast();
   const navigate = useNavigate();
   const [paymentMethod, setPaymentMethod] = useState('COD');
   const [form, setForm] = useState({
@@ -130,7 +132,13 @@ export default function Checkout() {
       checkout.open();
       setSubmitting(false);
     } catch (requestError) {
-      setError(getErrorMessage(requestError, requestError.message || 'We could not place your order.'));
+      const message = getErrorMessage(requestError, requestError.message || 'We could not place your order.');
+      if (requestError.response?.status === 400 && /out of stock|stock/i.test(message)) {
+        showToast(message, 'error');
+        setError('');
+      } else {
+        setError(message);
+      }
       setSubmitting(false);
     }
   }

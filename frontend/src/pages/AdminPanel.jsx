@@ -140,9 +140,11 @@ function ProductForm({ product, onClose, onSaved }) {
   } : emptyProduct);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const [previewFailed, setPreviewFailed] = useState(false);
 
   function change(event) {
     setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
+    if (event.target.name === 'imageUrl') setPreviewFailed(false);
   }
 
   async function submit(event) {
@@ -184,6 +186,12 @@ function ProductForm({ product, onClose, onSaved }) {
           <label className="form-field"><span>Current stock</span><input name="stock" type="number" min="0" step="1" value={form.stock} onChange={change} required /></label>
           <label className="form-field admin-form-full"><span>Description</span><textarea name="description" rows="3" value={form.description} onChange={change} required /></label>
           <label className="form-field admin-form-full"><span>Image URL <small>optional</small></span><input name="imageUrl" type="url" value={form.imageUrl} onChange={change} placeholder="https://…" /></label>
+          <div className="admin-image-preview admin-form-full" aria-label="Product image preview">
+            {form.imageUrl.trim() && !previewFailed
+              ? <img src={form.imageUrl.trim()} alt={`${form.name || 'Product'} preview`} onError={() => setPreviewFailed(true)} />
+              : <div className="admin-product-placeholder" aria-label="No image preview"><span>✳</span></div>}
+            <span>{form.imageUrl.trim() && !previewFailed ? 'Live image preview' : 'Image preview'}</span>
+          </div>
           {product && <div className="admin-stock-adjust admin-form-full"><span>Quick stock adjustment</span><button type="button" onClick={() => setForm((current) => ({ ...current, stock: String(Math.max(0, Number(current.stock) - 1)) }))}>− 1</button><button type="button" onClick={() => setForm((current) => ({ ...current, stock: String(Number(current.stock) + 1) }))}>+ 1</button><small>Save changes to apply.</small></div>}
           <div className="admin-modal-actions admin-form-full"><button type="button" className="admin-button admin-button-quiet" onClick={onClose}>Cancel</button><button type="submit" className="admin-button admin-button-primary" disabled={saving}>{saving ? 'Saving…' : product ? 'Save changes' : 'Add product'}</button></div>
         </form>
@@ -466,7 +474,7 @@ function LeadCard({ lead, onUpdated }) {
   );
 }
 
-function Leads({ initialToday = false }) {
+function Leads({ initialToday = false, todayCount = 0, onLeadsChanged }) {
   const [leads, setLeads] = useState([]);
   const [todayOnly, setTodayOnly] = useState(initialToday);
   const [statusFilter, setStatusFilter] = useState('All');
@@ -493,12 +501,17 @@ function Leads({ initialToday = false }) {
   const shownLeads = useMemo(() => statusFilter === 'All' ? leads : leads.filter((lead) => lead.status === statusFilter), [leads, statusFilter]);
   const activeCount = leads.filter((lead) => lead.status === 'New' || lead.status === 'Contacted').length;
 
+  async function handleLeadUpdated() {
+    setRefreshKey((key) => key + 1);
+    await onLeadsChanged?.();
+  }
+
   return (
     <div className="admin-section-content">
       <div className="admin-lead-toolbar">
         <div className="admin-lead-filter-toggle" role="group" aria-label="Filter leads">
           <button type="button" className={!todayOnly ? 'selected' : ''} onClick={() => setTodayOnly(false)}>All Leads</button>
-          <button type="button" className={todayOnly ? 'selected' : ''} onClick={() => setTodayOnly(true)}>Today's Follow-ups</button>
+          <button type="button" className={todayOnly ? 'selected' : ''} onClick={() => setTodayOnly(true)}>Today's Follow-ups <span className="today-follow-up-count">{todayCount}</span></button>
         </div>
         <div className="admin-lead-toolbar-right">
           <span className="admin-active-leads"><span />{activeCount} active leads</span>
@@ -508,7 +521,7 @@ function Leads({ initialToday = false }) {
       {error && <ErrorMessage>{error}</ErrorMessage>}
       {loading ? <Loading label="Gathering your conversations…" /> : shownLeads.length ? (
         <div className="admin-leads-grid">
-          {shownLeads.map((lead) => <LeadCard key={lead._id} lead={lead} onUpdated={() => setRefreshKey((key) => key + 1)} />)}
+          {shownLeads.map((lead) => <LeadCard key={lead._id} lead={lead} onUpdated={handleLeadUpdated} />)}
         </div>
       ) : !error ? (
         <div className="admin-empty"><span>✳</span><h2>{todayOnly ? 'A clear day ahead' : 'No leads to show'}</h2><p>{todayOnly ? 'There are no follow-ups scheduled for today.' : 'New enquiries will find their way here.'}</p>{todayOnly && <button className="admin-text-button" type="button" onClick={() => setTodayOnly(false)}>See all leads</button>}</div>
@@ -527,6 +540,22 @@ export default function AdminPanel() {
   const section = allowedSections.includes(requestedSection) ? requestedSection : (isAdmin ? 'dashboard' : 'leads');
   const [ordersFilter, setOrdersFilter] = useState('All');
   const [leadToday, setLeadToday] = useState(false);
+  const [todayLeadCount, setTodayLeadCount] = useState(0);
+  const [todayCountError, setTodayCountError] = useState('');
+
+  const refreshTodayLeadCount = useCallback(async () => {
+    try {
+      const { data } = await api.get('/leads', { params: { todayFollowUps: 'true' } });
+      setTodayLeadCount(data.length);
+      setTodayCountError('');
+    } catch (requestError) {
+      setTodayCountError(getErrorMessage(requestError, "Today's follow-up count could not be loaded."));
+    }
+  }, []);
+
+  useEffect(() => {
+    if (isAdmin || isSales) refreshTodayLeadCount();
+  }, [isAdmin, isSales, refreshTodayLeadCount]);
 
   useEffect(() => {
     if (requestedSection !== section) setSearchParams({ tab: section }, { replace: true });
@@ -553,7 +582,7 @@ export default function AdminPanel() {
           {isAdmin && <button type="button" className={section === 'dashboard' ? 'active' : ''} onClick={() => selectSection('dashboard')}><span className="admin-nav-icon"><StatIcon type="orders" /></span>Dashboard</button>}
           {isAdmin && <button type="button" className={section === 'products' ? 'active' : ''} onClick={() => selectSection('products')}><span className="admin-nav-icon">◈</span>Products</button>}
           {isAdmin && <button type="button" className={section === 'orders' ? 'active' : ''} onClick={() => selectSection('orders')}><span className="admin-nav-icon"><StatIcon type="revenue" /></span>Orders</button>}
-          <button type="button" className={section === 'leads' ? 'active' : ''} onClick={() => selectSection('leads')}><span className="admin-nav-icon"><StatIcon type="leads" /></span>Leads CRM<span className="admin-nav-new">CRM</span></button>
+          <button type="button" className={section === 'leads' ? 'active' : ''} onClick={() => selectSection('leads')}><span className="admin-nav-icon"><StatIcon type="leads" /></span>Leads CRM<span className="admin-nav-new">{todayLeadCount}</span></button>
         </nav>
         <div className="admin-sidebar-bottom">
           <div className="admin-user-card"><span className="admin-user-avatar">{initials(user.name)}</span><span><strong>{user.name}</strong><small>{isSales ? 'Sales Executive' : 'Administrator'}</small></span></div>
@@ -563,17 +592,18 @@ export default function AdminPanel() {
       <main className="admin-main">
         <header className="admin-topbar">
           <div className="admin-topbar-breadcrumb"><span>Workspace</span><i>/</i><strong>{info.title}</strong></div>
-          <div className="admin-topbar-right"><span className="admin-live-dot" />Virar Organics <span className="admin-topbar-separator">·</span><span>{new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium' }).format(new Date())}</span></div>
+          <div className="admin-topbar-right"><span className="admin-role-pill">Role: {isSales ? 'Sales Executive' : 'Admin'}</span><span className="admin-live-dot" />Virar Organics <span className="admin-topbar-separator">·</span><span>{new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium' }).format(new Date())}</span></div>
         </header>
         <div className="admin-content-wrap">
           <div className="admin-page-heading">
             <div><span className="admin-panel-eyebrow"><span className="admin-heading-line" />{info.eyebrow}</span><h1>{info.title}</h1></div>
             <span className="admin-welcome-message">A little goodness goes a long way <span>✳</span></span>
           </div>
+          {todayCountError && <ErrorMessage>{todayCountError}</ErrorMessage>}
           {section === 'dashboard' && isAdmin && <Dashboard setSection={selectSection} setOrdersFilter={setOrdersFilter} setLeadToday={setLeadToday} />}
           {section === 'products' && isAdmin && <Products />}
           {section === 'orders' && isAdmin && <Orders initialFilter={ordersFilter} />}
-          {section === 'leads' && <Leads initialToday={leadToday} />}
+          {section === 'leads' && <Leads initialToday={leadToday} todayCount={todayLeadCount} onLeadsChanged={refreshTodayLeadCount} />}
         </div>
       </main>
     </div>

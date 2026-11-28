@@ -2,28 +2,50 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import api from '../api/axios';
 import { ErrorMessage, Loading } from '../components/Feedback';
+import ProductCard from '../components/ProductCard';
 import { useCart } from '../context/CartContext';
+import { useToast } from '../context/ToastContext';
 import { formatPrice, getErrorMessage } from '../utils';
 
 export default function ProductDetail() {
   const { id } = useParams();
   const { addToCart } = useCart();
+  const showToast = useToast();
   const [product, setProduct] = useState(null);
+  const [relatedProducts, setRelatedProducts] = useState([]);
+  const [relatedError, setRelatedError] = useState('');
   const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [notice, setNotice] = useState('');
+  const [imageFailed, setImageFailed] = useState(false);
 
   useEffect(() => {
+    let active = true;
     setLoading(true);
     setError('');
-    api.get(`/products/${id}`)
-      .then(({ data }) => {
+    setRelatedProducts([]);
+    setRelatedError('');
+    setImageFailed(false);
+    async function loadProduct() {
+      try {
+        const { data } = await api.get(`/products/${id}`);
+        if (!active) return;
         setProduct(data);
         setQuantity(data.stock > 0 ? 1 : 0);
-      })
-      .catch((requestError) => setError(getErrorMessage(requestError, 'We could not find that product.')))
-      .finally(() => setLoading(false));
+        try {
+          const { data: categoryProducts } = await api.get('/products', { params: { category: data.category } });
+          if (active) setRelatedProducts(categoryProducts.filter((item) => item._id !== data._id));
+        } catch (requestError) {
+          if (active) setRelatedError(getErrorMessage(requestError, 'Related products could not be loaded.'));
+        }
+      } catch (requestError) {
+        if (active) setError(getErrorMessage(requestError, 'We could not find that product.'));
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    loadProduct();
+    return () => { active = false; };
   }, [id]);
 
   if (loading) return <div className="content-wrap"><Loading label="Finding your good thing…" /></div>;
@@ -41,8 +63,10 @@ export default function ProductDetail() {
 
   function handleAdd() {
     const added = addToCart(product, quantity);
-    setNotice(added ? 'Added to your basket.' : 'Your basket already has the available quantity.');
-    window.setTimeout(() => setNotice(''), 2600);
+    showToast(
+      added ? `Added to cart: ${product.name}` : `Out of stock: no more ${product.name} units are available to add.`,
+      added ? 'success' : 'error'
+    );
   }
 
   return (
@@ -50,8 +74,8 @@ export default function ProductDetail() {
       <div className="breadcrumbs"><Link to="/">Shop</Link><span>/</span><span>{product.category}</span></div>
       <div className="detail-layout">
         <div className="detail-visual">
-          {product.imageUrl ? (
-            <img className="detail-photo" src={product.imageUrl} alt={product.name} onError={(event) => { event.currentTarget.style.display = 'none'; }} />
+          {product.imageUrl && !imageFailed ? (
+            <img className="detail-photo" src={product.imageUrl} alt={product.name} onError={() => setImageFailed(true)} />
           ) : (
             <div className="detail-artwork">
               <span className="detail-art-sun" />
@@ -87,10 +111,19 @@ export default function ProductDetail() {
               </button>
             </div>
           )}
-          {notice && <p className="success-note" role="status">{notice}</p>}
           <div className="detail-promise"><span>✳</span> Carefully selected. Simply good.</div>
         </div>
       </div>
+      {(relatedProducts.length > 0 || relatedError) && (
+        <section className="related-products" aria-labelledby="related-products-title">
+          <div className="related-products-heading">
+            <div><span className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> A little more goodness</span><h2 id="related-products-title">From the same <em>pantry.</em></h2></div>
+            <Link to="/">Explore everything <span aria-hidden="true">↗</span></Link>
+          </div>
+          {relatedError && <ErrorMessage>{relatedError}</ErrorMessage>}
+          {relatedProducts.length > 0 && <div className="product-grid">{relatedProducts.slice(0, 4).map((related) => <ProductCard key={related._id} product={related} />)}</div>}
+        </section>
+      )}
     </section>
   );
 }
