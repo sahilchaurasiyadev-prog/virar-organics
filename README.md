@@ -10,11 +10,11 @@ Fill these in with the deployed URLs and credentials before submission. Never pu
 
 | Item | Value |
 |---|---|
-| Live Storefront URL | `TBD` |
-| Live Admin URL | `TBD` |
-| Admin test credentials | `TBD` |
-| Sales Executive test credentials | `TBD` |
-| Customer test credentials | `TBD` |
+| Live Storefront URL | `https://virarorganics.vercel.app/` |
+| Live Admin URL | `https://virarorganics.vercel.app/` |
+| Admin test credentials | `admin@virarorganics.com / Admin@123` |
+| Sales Executive test credentials | `sales@virarorganics.com / Sales@123` |
+| Customer test credentials | `customer@virarorganics.com / Customer@123` |
 
 ### Included functionality
 
