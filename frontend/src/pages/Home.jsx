@@ -13,7 +13,6 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [categoryError, setCategoryError] = useState('');
-  const [heroImageFailed, setHeroImageFailed] = useState(false);
 
   useEffect(() => {
     api.get('/products')
@@ -43,23 +42,43 @@ export default function Home() {
           <a className="button button-light" href="#shop">Explore the shop <span aria-hidden="true">↘</span></a>
           <div className="hero-note"><span className="hero-note-mark">✳</span>Real ingredients, nothing unnecessary</div>
         </div>
-        <div className="hero-art" aria-hidden="true">
-          {!heroImageFailed
-            ? <img
-                className="hero-photo"
-                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Fresh_Green_Peperomia_Pellucida_Sirih_Cina_Leaves_Macro_Nature_Background.jpg/1280px-Fresh_Green_Peperomia_Pellucida_Sirih_Cina_Leaves_Macro_Nature_Background.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-                alt=""
-                onError={() => setHeroImageFailed(true)}
-              />
-            : <div className="hero-photo-fallback">
-                <svg viewBox="0 0 420 450" fill="none">
-                  <path d="M218 423c-9-112-2-209-36-331M220 356c54-78 94-128 158-174M205 290c-60-52-102-80-161-96M209 220c25-71 49-122 104-170" stroke="#e7d9a8" strokeWidth="6" strokeLinecap="round" />
-                  <path d="M180 169C100 167 68 111 68 53c64 2 113 31 119 105M210 258c-80-8-111-62-107-115 62 8 103 41 110 107M262 290c17-81 76-113 130-103-14 62-52 100-126 108M271 205c12-72 60-109 109-108-8 56-41 94-111 114M225 124c5-67 42-108 89-120 2 52-24 90-91 127" fill="#adc38a" />
-                  <path d="M128 423h174" stroke="#e7d9a8" strokeWidth="7" strokeLinecap="round" />
-                </svg>
-              </div>}
+        <div className="hero-art" aria-label="Virar Organics farm-to-kitchen pantry showcase">
           <div className="hero-orbit orbit-one" />
           <div className="hero-orbit orbit-two" />
+          <div className="hero-editorial-card">
+            <svg className="pantry-botanical" viewBox="0 0 150 220" fill="none" aria-hidden="true">
+              <path d="M30 205c30-48 54-102 75-185M53 163c-32-3-47-24-45-49 27 3 43 18 47 43M73 122c-1-30 17-48 41-51 1 25-12 42-39 53M93 82c-25-10-33-30-25-52 22 9 32 25 29 48M43 180c25-1 42 13 44 36-22 0-37-12-44-36" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <div className="pantry-card-heading">
+              <span className="pantry-kicker"><span /> FROM OUR PANTRY</span>
+              <h2>Farm-to-Kitchen<br /><em>Pantry</em></h2>
+              <p>Everyday staples, made the honest way.</p>
+            </div>
+            <div className="pantry-pillars">
+              <div className="pantry-pillar">
+                <span className="pantry-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none"><path d="M12 4h8m-7 0v5l-4 4v13h14V13l-4-4V4M10 15h12m-9 5h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /><path d="M14 4h4v4h-4z" fill="currentColor" opacity=".16" /></svg>
+                </span>
+                <span><strong>Cold-Pressed Oils</strong><small>Wood-pressed, full of goodness</small></span>
+                <span className="pantry-row-number">01</span>
+              </div>
+              <div className="pantry-pillar">
+                <span className="pantry-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none"><path d="M11 5h10v4l3 3v15H8V12l3-3V5Zm0 4h10M8 15h16m-11 5h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /><path d="M14 5h4v3h-4z" fill="currentColor" opacity=".16" /></svg>
+                </span>
+                <span><strong>A2 Bilona Ghee</strong><small>Slow-churned, golden and pure</small></span>
+                <span className="pantry-row-number">02</span>
+              </div>
+              <div className="pantry-pillar">
+                <span className="pantry-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none"><path d="M13 5h6v4l5 5v12H8V14l5-5V5Zm0 4h6m-9 9h18m-12 4h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /><path d="M14 5h4v3h-4z" fill="currentColor" opacity=".16" /></svg>
+                </span>
+                <span><strong>Raw Forest Honey</strong><small>Wild, unfiltered and untouched</small></span>
+                <span className="pantry-row-number">03</span>
+              </div>
+            </div>
+            <div className="pantry-seal"><span>100%</span><strong>SMALL-BATCH<br />&amp; UNREFINED</strong><i />SOURCED IN MAHARASHTRA</div>
+          </div>
           <div className="hero-orb-label"><span>01</span> Nourish<br />naturally</div>
           <div className="hero-stamp"><span>GOOD</span><strong>for</strong><span>THE SOUL</span><i>✳</i></div>
         </div>

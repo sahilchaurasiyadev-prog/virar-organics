@@ -103,11 +103,27 @@ button:disabled { cursor: not-allowed; }
 .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 37px; color: #c4d2b9; font-size: 10px; letter-spacing: .035em; }
 .hero-note-mark { color: #d6dcaa; font-size: 17px; }
 .hero-art { position: relative; min-height: 530px; overflow: hidden; display: grid; place-items: center; background: #31573d; }
-.hero-photo { position: absolute; z-index: 1; inset: 18px 18px 34px; width: calc(100% - 36px); height: calc(100% - 52px); border: 1px solid rgba(245, 244, 232, .55); border-radius: 12px; object-fit: cover; box-shadow: 0 18px 40px rgba(13, 36, 23, .24); }
-.hero-photo-fallback { position: relative; z-index: 1; width: min(74%, 385px); margin: 28px 0 0 25px; }
-.hero-photo-fallback svg { display: block; width: 100%; filter: drop-shadow(0 13px 15px rgba(13, 36, 23, .14)); }
-.hero-art::before { position: absolute; z-index: 2; inset: 18px 18px 34px; border-radius: 12px; content: ""; pointer-events: none; background: linear-gradient(180deg, rgba(20, 42, 27, .03), rgba(20, 42, 27, .12)); }
-.hero-orbit { position: absolute; z-index: 2; width: 350px; height: 350px; border: 1px solid rgba(227, 233, 202, .21); border-radius: 50%; pointer-events: none; }
+.hero-editorial-card { position: relative; z-index: 1; width: min(82%, 425px); padding: 29px 30px 22px; overflow: hidden; border: 1px solid rgba(244, 231, 197, .8); border-radius: 5px; color: #244b35; background: #f7f5ee; box-shadow: 0 20px 46px rgba(13, 36, 23, .22); }
+.pantry-botanical { position: absolute; top: 10px; right: 7px; width: 105px; height: 154px; color: #8d9f72; opacity: .16; }
+.pantry-card-heading { position: relative; z-index: 1; }
+.pantry-kicker { display: inline-flex; align-items: center; gap: 7px; color: #748461; font-size: 8px; font-weight: 700; letter-spacing: .16em; }
+.pantry-kicker > span { width: 17px; height: 1px; background: #b69a5d; }
+.pantry-card-heading h2 { margin: 12px 0 6px; color: #244b35; font-family: Georgia, "Times New Roman", serif; font-size: clamp(26px, 3vw, 35px); font-weight: 400; letter-spacing: -.045em; line-height: .98; }
+.pantry-card-heading h2 em { color: #748461; font-weight: 400; }
+.pantry-card-heading p { margin: 0; color: #7c806f; font-size: 9px; }
+.pantry-pillars { position: relative; z-index: 1; display: grid; margin-top: 16px; }
+.pantry-pillar { min-height: 52px; display: grid; grid-template-columns: 35px 1fr auto; align-items: center; gap: 10px; border-top: 1px solid #e6e2d6; }
+.pantry-icon { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid #e4dfd1; border-radius: 50%; color: #58744b; background: #f1f0e5; }
+.pantry-icon svg { width: 21px; height: 21px; }
+.pantry-pillar > span:nth-child(2) { display: grid; gap: 3px; }
+.pantry-pillar strong { color: #344c37; font-family: Georgia, "Times New Roman", serif; font-size: 12px; font-weight: 500; }
+.pantry-pillar small { color: #8b8d7f; font-size: 8px; }
+.pantry-row-number { color: #b6a36f; font-family: Georgia, serif; font-size: 10px; }
+.pantry-seal { position: relative; z-index: 1; min-height: 30px; display: flex; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #dcd7c7; color: #777e65; font-size: 7px; font-weight: 650; letter-spacing: .12em; }
+.pantry-seal > span { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid #b89c5d; border-radius: 50%; color: #9c8044; font-family: Georgia, serif; font-size: 9px; letter-spacing: -.04em; }
+.pantry-seal strong { color: #476147; font-size: 7px; line-height: 1.4; }
+.pantry-seal i { width: 1px; height: 19px; margin: 0 1px 0 auto; background: #d3c9ad; }
+.hero-orbit { position: absolute; z-index: 0; width: 350px; height: 350px; border: 1px solid rgba(227, 233, 202, .21); border-radius: 50%; pointer-events: none; }
 .orbit-one { transform: translate(20px, 14px); }
 .orbit-two { width: 270px; height: 270px; transform: translate(20px, 14px); }
 .hero-orb-label { position: absolute; z-index: 3; top: 24%; left: 10%; width: 88px; height: 88px; display: flex; flex-direction: column; justify-content: center; align-items: center; border-radius: 50%; color: var(--forest); background: #e6dfbb; font-family: Georgia, serif; font-size: 14px; line-height: 1.1; text-align: center; transform: rotate(-10deg); }
@@ -391,21 +407,25 @@ button:disabled { cursor: not-allowed; }
   .nav-link, .nav-cart { min-height: 42px; display: flex; align-items: center; border-bottom: 1px solid #e9ece5; font-size: 12px; }
   .nav-cart { justify-content: flex-start; }
   .nav-auth-button { min-height: 39px; margin-top: 10px; align-self: flex-start; font-size: 11px; }
-  .hero { min-height: 640px; grid-template-columns: 1fr; grid-template-rows: auto 285px; }
+  .hero { min-height: 715px; grid-template-columns: 1fr; grid-template-rows: auto 360px; }
   .hero-copy { width: 100%; align-self: start; padding: 47px 25px 25px; }
   .hero h1 { margin: 20px 0 13px; font-size: clamp(46px, 11vw, 62px); }
   .hero-copy > p { max-width: 390px; margin-bottom: 19px; font-size: 12px; }
   .hero-note { margin-top: 20px; }
-  .hero-art { min-height: 285px; }
-  .hero-photo { inset: 12px 12px 30px; width: calc(100% - 24px); height: calc(100% - 42px); }
-  .hero-art::before { inset: 12px 12px 30px; }
-  .hero-photo-fallback { width: 225px; margin: -4px 0 0 15px; }
+  .hero-art { min-height: 360px; }
+  .hero-editorial-card { width: min(86%, 420px); padding: 22px 22px 17px; }
+  .pantry-card-heading h2 { margin-top: 9px; font-size: 29px; }
+  .pantry-pillars { margin-top: 11px; }
+  .pantry-pillar { min-height: 48px; }
+  .pantry-seal { gap: 6px; margin-top: 7px; padding-top: 7px; font-size: 6px; letter-spacing: .08em; }
+  .pantry-seal > span { width: 28px; height: 28px; }
+  .pantry-seal strong { font-size: 6px; }
   .hero-orbit { width: 220px; height: 220px; }
   .orbit-two { width: 165px; height: 165px; }
-  .hero-orb-label { top: 14%; left: 15%; width: 70px; height: 70px; font-size: 11px; }
+  .hero-orb-label { top: 3%; left: 4%; width: 65px; height: 65px; font-size: 10px; }
   .hero-orb-label span { font-size: 7px; }
-  .hero-stamp { right: 13%; bottom: 9%; width: 72px; height: 72px; font-size: 6px; }
-  .hero-stamp strong { font-size: 12px; }
+  .hero-stamp { right: 5%; bottom: 2%; width: 58px; height: 58px; font-size: 5px; }
+  .hero-stamp strong { font-size: 10px; }
   .hero-bottom { width: calc(100% - 36px); padding: 10px 0; font-size: 7px; }
   .values-strip { min-height: 63px; justify-content: space-around; gap: 7px; padding: 0 12px; }
   .values-strip > div { gap: 6px; font-size: 8px; }
