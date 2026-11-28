@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { EmptyState } from '../components/Feedback';
+import { ProductArtwork } from '../components/ProductCard';
 import { useCart } from '../context/CartContext';
 import { formatPrice } from '../utils';
 
@@ -24,7 +25,9 @@ export default function Cart() {
         <div className="cart-items">
           {items.map((item) => (
             <article key={item._id} className="cart-item">
-              <div className="cart-item-art"><span>✳</span></div>
+              <div className="cart-item-art">
+                <ProductArtwork product={item} imageClassName="cart-item-photo" artworkClassName="cart-item-placeholder" />
+              </div>
               <div className="cart-item-info">
                 <span className="product-category">{item.category}</span>
                 <Link to={`/product/${item._id}`} className="cart-item-name">{item.name}</Link>

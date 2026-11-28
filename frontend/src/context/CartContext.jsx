@@ -28,17 +28,18 @@ export function CartProvider({ children }) {
 
   function addToCart(product, quantity = 1) {
     if (!product?._id || product.stock < 1) return 0;
+    const cartProduct = { ...product, imageUrl: product.imageUrl || product.image || '' };
     const current = itemsRef.current;
-    const existing = current.find((item) => item._id === product._id);
+    const existing = current.find((item) => item._id === cartProduct._id);
     const alreadyAdded = existing?.quantity || 0;
     const requested = Math.max(0, Number(quantity) || 0);
-    const added = Math.max(0, Math.min(requested, product.stock - alreadyAdded));
+    const added = Math.max(0, Math.min(requested, cartProduct.stock - alreadyAdded));
     if (!added) return 0;
     const nextItems = existing
-      ? current.map((item) => item._id === product._id
-        ? { ...product, quantity: alreadyAdded + added }
+      ? current.map((item) => item._id === cartProduct._id
+        ? { ...cartProduct, quantity: alreadyAdded + added }
         : item)
-      : [...current, { ...product, quantity: added }];
+      : [...current, { ...cartProduct, quantity: added }];
     commit(nextItems);
     return added;
   }

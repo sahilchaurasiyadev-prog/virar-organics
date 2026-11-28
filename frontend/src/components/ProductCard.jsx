@@ -4,13 +4,13 @@ import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import { formatPrice } from '../utils';
 
-function ProductArtwork({ product }) {
+export function ProductArtwork({ product, imageClassName = 'product-photo', artworkClassName = 'product-artwork' }) {
   const [imageFailed, setImageFailed] = useState(false);
   if (product.imageUrl && !imageFailed) {
-    return <img className="product-photo" src={product.imageUrl} alt={product.name} onError={() => setImageFailed(true)} />;
+    return <img className={imageClassName} src={product.imageUrl} alt={product.name} onError={() => setImageFailed(true)} />;
   }
   return (
-    <div className="product-artwork" aria-label={product.name}>
+    <div className={artworkClassName} aria-label={product.name}>
       <span className="artwork-sun" />
       <svg viewBox="0 0 160 125" role="img" aria-hidden="true">
         <path d="M79 105c1-26-2-45-13-63" fill="none" stroke="#527b4c" strokeWidth="4" strokeLinecap="round" />
