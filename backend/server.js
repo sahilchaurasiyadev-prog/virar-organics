@@ -11,8 +11,17 @@ const leadRoutes = require('./routes/leadRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 
 const app = express();
+const configuredFrontendUrl = process.env.FRONTEND_URL?.replace(/\/+$/, '');
 
-app.use(cors());
+app.use(cors({
+  origin(origin, callback) {
+    if (!configuredFrontendUrl) return callback(null, '*');
+    if (!origin || origin === configuredFrontendUrl || origin === 'http://localhost:5173') {
+      return callback(null, origin || configuredFrontendUrl);
+    }
+    return callback(null, false);
+  },
+}));
 app.use('/api/webhooks/razorpay', express.raw({ type: 'application/json' }), webhookRoutes);
 app.use(express.json());
 
