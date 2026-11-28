@@ -103,32 +103,13 @@ button:disabled { cursor: not-allowed; }
 .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 37px; color: #c4d2b9; font-size: 10px; letter-spacing: .035em; }
 .hero-note-mark { color: #d6dcaa; font-size: 17px; }
 .hero-art { position: relative; min-height: 530px; overflow: hidden; display: grid; place-items: center; background: #31573d; }
-.hero-editorial-card { position: relative; z-index: 1; width: min(82%, 425px); padding: 29px 30px 22px; overflow: hidden; border: 1px solid rgba(244, 231, 197, .8); border-radius: 5px; color: #244b35; background: #f7f5ee; box-shadow: 0 20px 46px rgba(13, 36, 23, .22); }
-.pantry-botanical { position: absolute; top: 10px; right: 7px; width: 105px; height: 154px; color: #8d9f72; opacity: .16; }
-.pantry-card-heading { position: relative; z-index: 1; }
-.pantry-kicker { display: inline-flex; align-items: center; gap: 7px; color: #748461; font-size: 8px; font-weight: 700; letter-spacing: .16em; }
-.pantry-kicker > span { width: 17px; height: 1px; background: #b69a5d; }
-.pantry-card-heading h2 { margin: 12px 0 6px; color: #244b35; font-family: Georgia, "Times New Roman", serif; font-size: clamp(26px, 3vw, 35px); font-weight: 400; letter-spacing: -.045em; line-height: .98; }
-.pantry-card-heading h2 em { color: #748461; font-weight: 400; }
-.pantry-card-heading p { margin: 0; color: #7c806f; font-size: 9px; }
-.pantry-pillars { position: relative; z-index: 1; display: grid; margin-top: 16px; }
-.pantry-pillar { min-height: 52px; display: grid; grid-template-columns: 35px 1fr auto; align-items: center; gap: 10px; border-top: 1px solid #e6e2d6; }
-.pantry-icon { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid #e4dfd1; border-radius: 50%; color: #58744b; background: #f1f0e5; }
-.pantry-icon svg { width: 21px; height: 21px; }
-.pantry-pillar > span:nth-child(2) { display: grid; gap: 3px; }
-.pantry-pillar strong { color: #344c37; font-family: Georgia, "Times New Roman", serif; font-size: 12px; font-weight: 500; }
-.pantry-pillar small { color: #8b8d7f; font-size: 8px; }
-.pantry-row-number { color: #b6a36f; font-family: Georgia, serif; font-size: 10px; }
-.pantry-seal { position: relative; z-index: 1; min-height: 30px; display: flex; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #dcd7c7; color: #777e65; font-size: 7px; font-weight: 650; letter-spacing: .12em; }
-.pantry-seal > span { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid #b89c5d; border-radius: 50%; color: #9c8044; font-family: Georgia, serif; font-size: 9px; letter-spacing: -.04em; }
-.pantry-seal strong { color: #476147; font-size: 7px; line-height: 1.4; }
-.pantry-seal i { width: 1px; height: 19px; margin: 0 1px 0 auto; background: #d3c9ad; }
+.hero-botanical-art { position: relative; z-index: 1; display: block; width: min(88%, 430px); height: auto; max-height: 490px; overflow: visible; filter: drop-shadow(0 14px 18px rgba(13, 36, 23, .15)); }
 .hero-orbit { position: absolute; z-index: 0; width: 350px; height: 350px; border: 1px solid rgba(227, 233, 202, .21); border-radius: 50%; pointer-events: none; }
 .orbit-one { transform: translate(20px, 14px); }
 .orbit-two { width: 270px; height: 270px; transform: translate(20px, 14px); }
-.hero-orb-label { position: absolute; z-index: 3; top: 24%; left: 10%; width: 88px; height: 88px; display: flex; flex-direction: column; justify-content: center; align-items: center; border-radius: 50%; color: var(--forest); background: #e6dfbb; font-family: Georgia, serif; font-size: 14px; line-height: 1.1; text-align: center; transform: rotate(-10deg); }
+.hero-orb-label { position: absolute; z-index: 10; top: 24%; left: 10%; width: 88px; height: 88px; display: flex; flex-direction: column; justify-content: center; align-items: center; border-radius: 50%; color: var(--forest); background: #e6dfbb; font-family: Georgia, serif; font-size: 14px; line-height: 1.1; text-align: center; transform: rotate(-10deg); }
 .hero-orb-label span { margin-bottom: 5px; color: #74805c; font-family: sans-serif; font-size: 9px; letter-spacing: .1em; }
-.hero-stamp { position: absolute; z-index: 3; right: 12%; bottom: 17%; width: 96px; height: 96px; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 1px solid rgba(235, 239, 215, .65); border-radius: 50%; color: #f0ead0; font-size: 8px; letter-spacing: .13em; line-height: 1.5; transform: rotate(12deg); }
+.hero-stamp { position: absolute; z-index: 10; right: 12%; bottom: 17%; width: 96px; height: 96px; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 1px solid rgba(235, 239, 215, .65); border-radius: 50%; color: #f0ead0; font-size: 8px; letter-spacing: .13em; line-height: 1.5; transform: rotate(12deg); }
 .hero-stamp strong { font-family: Georgia, serif; font-size: 16px; font-weight: 400; letter-spacing: 0; }
 .hero-stamp i { position: absolute; right: -5px; bottom: 2px; color: #d8dba9; font-size: 20px; font-style: normal; }
 .hero-bottom { position: absolute; z-index: 2; bottom: 0; left: 50%; width: min(1160px, calc(100% - 64px)); display: flex; align-items: center; gap: 14px; padding: 15px 0; color: #c2d0bd; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; transform: translateX(-50%); }
@@ -413,16 +394,10 @@ button:disabled { cursor: not-allowed; }
   .hero-copy > p { max-width: 390px; margin-bottom: 19px; font-size: 12px; }
   .hero-note { margin-top: 20px; }
   .hero-art { min-height: 360px; }
-  .hero-editorial-card { width: min(86%, 420px); padding: 22px 22px 17px; }
-  .pantry-card-heading h2 { margin-top: 9px; font-size: 29px; }
-  .pantry-pillars { margin-top: 11px; }
-  .pantry-pillar { min-height: 48px; }
-  .pantry-seal { gap: 6px; margin-top: 7px; padding-top: 7px; font-size: 6px; letter-spacing: .08em; }
-  .pantry-seal > span { width: 28px; height: 28px; }
-  .pantry-seal strong { font-size: 6px; }
+  .hero-botanical-art { width: min(90%, 330px); max-height: 330px; }
   .hero-orbit { width: 220px; height: 220px; }
   .orbit-two { width: 165px; height: 165px; }
-  .hero-orb-label { top: 3%; left: 4%; width: 65px; height: 65px; font-size: 10px; }
+  .hero-orb-label { top: 4%; left: 6%; width: 65px; height: 65px; font-size: 10px; }
   .hero-orb-label span { font-size: 7px; }
   .hero-stamp { right: 5%; bottom: 2%; width: 58px; height: 58px; font-size: 5px; }
   .hero-stamp strong { font-size: 10px; }
