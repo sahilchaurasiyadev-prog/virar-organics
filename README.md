@@ -6,8 +6,6 @@ Virar Organics is an organic-food storefront with customer ordering, Razorpay/Ca
 
 ### Submission links and test credentials
 
-Fill these in with the deployed URLs and credentials before submission. Never publish production secrets.
-
 | Item | Value |
 |---|---|
 | Live Storefront URL | `https://virarorganics.vercel.app/` |
